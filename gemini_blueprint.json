@@ -1,0 +1,140 @@
+{
+  "blueprint_metadata": {
+    "version": "1.0.0",
+    "updated_at": "2026-06-22T20:05:00Z",
+    "intended_recipient": "Google Gemini Coding Agent",
+    "purpose": "A structured, readable codebase mapping of the Loyverse Premium POS and Back Office application enabling perfect logical recovery, seamless continuation, and overviews of all systems."
+  },
+  "app_meta": {
+    "name": "Loyverse Premium POS",
+    "description": "High-fidelity custom Loyverse POS and Back Office console featuring robust live sales transaction processing, responsive cart management, full inventory tracking, employee shifts, cash drawer control-logs, and CRM campaigns with instant visual loyalty QR Badge generation.",
+    "stack": {
+      "frontend": "React 18, Vite, Tailwind CSS, Lucide Icons, Framer Motion",
+      "backend": "Express (TypeScript Server via tsx and production-bundled esbuild)",
+      "persistence": "Local File Store (data_store.json) synced via fully interactive full-stack API endpoints"
+    }
+  },
+  "data_models": {
+    "Category": {
+      "id": "string",
+      "name": "string",
+      "color": "string (hex format)"
+    },
+    "InventoryItem": {
+      "id": "string",
+      "name": "string",
+      "sku": "string (unique identifier)",
+      "barcode": "string (scannable UPC/EAN code)",
+      "categoryId": "string (references Category)",
+      "price": "number",
+      "cost": "number",
+      "stock": "number (supports floating-point for unit measures)",
+      "minStock": "number (low stock threshold)",
+      "supplier": "string",
+      "imageUrl": "string (optional)",
+      "pointsValue": "number (optional - custom point multipliers)",
+      "unit": "string (e.g., 'pcs', 'Liter', 'kg')"
+    },
+    "Customer": {
+      "id": "string (unique CRM token / scanned QR code)",
+      "name": "string",
+      "email": "string",
+      "phone": "string",
+      "points": "number (redeemable cashback balance)",
+      "tier": "Bronze | Silver | Gold | VIP",
+      "notes": "string",
+      "createdAt": "ISO String",
+      "totalSpent": "number",
+      "category": "string (optional - segment tag, e.g., 'Airbnb Manager', 'Tour Leader')"
+    },
+    "OrderLineItem": {
+      "itemId": "string",
+      "name": "string",
+      "price": "number",
+      "cost": "number",
+      "quantity": "number",
+      "subtotal": "number"
+    },
+    "Sale": {
+      "id": "string",
+      "items": "OrderLineItem[]",
+      "subtotal": "number",
+      "tax": "number",
+      "discount": "number",
+      "discountCode": "string (optional)",
+      "total": "number",
+      "pointsEarned": "number",
+      "pointsSpent": "number",
+      "paymentMethod": "Cash | Card | LoyaltyQR | Points",
+      "customerId": "string (optional)",
+      "customerName": "string (optional)",
+      "shiftId": "string",
+      "timestamp": "ISO String",
+      "receiptNumber": "string (scannable loyalty token)"
+    },
+    "Shift": {
+      "id": "string",
+      "openedBy": "string (employee logged in)",
+      "openedAt": "ISO String",
+      "closedAt": "ISO String (optional)",
+      "startingCash": "number",
+      "expectedEndingCash": "number (optional)",
+      "actualEndingCash": "number (optional)",
+      "status": "Open | Closed",
+      "salesCount": "number",
+      "salesVolume": "number",
+      "cashInTransactions": "number",
+      "cashOutTransactions": "number",
+      "difference": "number (optional)"
+    },
+    "CashDrawerTransaction": {
+      "id": "string",
+      "shiftId": "string",
+      "type": "In | Out",
+      "amount": "number",
+      "reason": "string",
+      "timestamp": "ISO String"
+    },
+    "Employee": {
+      "id": "string",
+      "name": "string",
+      "role": "string",
+      "email": "string",
+      "phone": "string",
+      "passcode": "string (terminal PIN-code authentication)",
+      "status": "Active | Inactive",
+      "hourlyRate": "number",
+      "createdAt": "ISO String"
+    }
+  },
+  "endpoints": {
+    "GET /api/all": "Fetches current database snapshot from data_store.json (includes: categories, items, customers, sales, shifts, drawerTransactions, employees)",
+    "POST /api/save": "Overwrites/persists full dataset to disk payload-wise, guaranteeing zero transaction loss",
+    "GET /api/backup": "Re-reads backup configurations"
+  },
+  "major_features": {
+    "POS_Terminal": {
+      "file_path": "/src/components/PosTerminal.tsx",
+      "capabilities": [
+        "Interactive Menu Panels grouped with fluid color-coded category pills and item searches",
+        "Responsive Digital Checkout Cart matching items, applying manual modifications, and computing 3% local cashback rewards of total ticket spend on active customer cards",
+        "Dual POS layouts with PIN-based Employee Sign-In/Out barriers protecting current drawer state registers",
+        "Dynamic Cash Drawer Audit Logging - tracking cash in/out floats with real-time discrepancy indicators on shift closures",
+        "Customer Registration and Loyalty select menus with live search overlays",
+        "Dynamic Order Receipt Printing including scannable item badges",
+        "NEW FEATURE - Loyalty Camera Scanner: Instant web-cam access immediately visible next to customer registration. Cashiers can point the loyalty card badge to the camera, which uses jsQR to find the member and append them to the active transaction instantly to pull and spend point balances",
+        "NEW FEATURE - Direct CRM Share Portal: Enables cashiers to trigger customized campaign templates (General Greeting, Airbnb Manager promo, Tour Loader bonuses, or 3% Cashback balances) directly from the POS register. It generates visual PNG badges using QR Canvas drawings and enables immediate multi-channel delivery via WhatsApp links and pre-composed client-side emails"
+      ]
+    },
+    "Back_Office_Console": {
+      "file_path": "/src/components/BackOffice.tsx",
+      "capabilities": [
+        "Executive Dashboard & Visual KPI Summary Meters - detailing sales volumes, margins, active tickets, and tax reports",
+        "Linear Regression Forecasting Engine - predicts next-day sales projections dynamically based on historical averages plotted directly as customized D3/Recharts curves",
+        "Menu & Inventory Catalog Editor: Supports creating, modifying, and deleting items and categories with price/cost/margins grids and tracking minimum stock thresholds",
+        "CRM Loyalty Center: Enables deep customer filtering, cashback tracking, segment adjustments, and triggering WhatsApp or Email marketing campaigns",
+        "CRM Campaign Generator: Formulates customized SMS/WhatsApp prompts and Mail compose parameters with real-time text interpolation. Draws custom retro credit-card style digital Loyalty Badges dynamically on secondary HTML5 canvases and features click-to-download badge attachments"
+      ]
+    }
+  }
+}

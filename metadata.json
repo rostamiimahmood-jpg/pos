@@ -1,0 +1,6 @@
+{
+  "name": "Loyverse Premium POS",
+  "description": "High-fidelity custom Loyverse POS and Back Office console for sales transaction routing, full inventory adjustments, customer loyalty points automation, and AI-powered sales forecasting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
